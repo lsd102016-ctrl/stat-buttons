@@ -136,4 +136,41 @@ class $modify(StatMenuLayer, MenuLayer) {
         menu->addChild(button);
         return true;
     }
+};#include <Geode/modify/LevelPage.hpp>
+
+class $modify(CreatePage, LevelPage) {
+    struct Fields {
+        std::vector<Ref<CCNode>> hidden;
+        Ref<CCMenu> menu;
+    };
+
+    void updateDynamicPage(GJGameLevel* level) {
+        for (auto& node : m_fields->hidden) node->setVisible(true);
+        m_fields->hidden.clear();
+        if (m_fields->menu) m_fields->menu->setVisible(false);
+
+        LevelPage::updateDynamicPage(level);
+        if (level->m_levelID.value() != -1) return;
+
+        for (auto child : CCArrayExt<CCNode*>(this->getChildren())) {
+            if (child != m_fields->menu.data() && child->isVisible()) {
+                child->setVisible(false);
+                m_fields->hidden.push_back(child);
+            }
+        }
+
+        if (!m_fields->menu) {
+            auto size = CCDirector::sharedDirector()->getWinSize();
+            auto menu = CCMenu::create();
+            menu->setPosition({0.f, 0.f});
+            addButton(menu, "Create Level", {size.width / 2, size.height / 2}, [] {
+                auto newLevel = GameLevelManager::sharedState()->createNewLevel();
+                CCDirector::sharedDirector()->replaceScene(
+                    CCTransitionFade::create(.5f, EditLevelLayer::scene(newLevel)));
+            });
+            this->addChild(menu, 20);
+            m_fields->menu = menu;
+        }
+        m_fields->menu->setVisible(true);
+    }
 };
