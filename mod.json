@@ -1,0 +1,9 @@
+{
+  "geode": "6.2.0",
+  "gd": { "win": "2.2091", "android": "2.2091" },
+  "id": "player.stat-buttons",
+  "name": "Stat Buttons",
+  "version": "v1.0.0",
+  "developer": "Player",
+  "description": "Buttons to edit diamonds, orbs, coins and more, plus a custom version label."
+}
