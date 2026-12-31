@@ -51,7 +51,7 @@ class StatPopup : public Popup {
             auto set = [refresh, stat](int64_t value) {
                 auto clamped = std::clamp<int64_t>(value, 0, 999999999);
                 GameStatsManager::sharedState()->setStat(stat.key, static_cast<int>(clamped));
-                GameManager::sharedState()->save();
+                GameManager::sharedState()->save(false);
                 refresh();
             };
             auto current = [stat]() -> int64_t {
