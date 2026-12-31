@@ -136,7 +136,9 @@ class $modify(StatMenuLayer, MenuLayer) {
         menu->addChild(button);
         return true;
     }
-};#include <Geode/modify/LevelPage.hpp>
+};
+
+#include <Geode/modify/LevelPage.hpp>
 
 class $modify(CreatePage, LevelPage) {
     struct Fields {
